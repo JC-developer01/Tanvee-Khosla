@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { to } from '../paths';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
 import T from '../components/T.astro';
 ---
 <Base page="help">
+  <PageHero title="help.h1" tone="orange"><Figure who="vendor" /></PageHero>
   <div class="read">
-    <T as="h1" k="help.h1" />
     <T as="h2" k="help.use" />
     <ol class="plain"><T as="li" k="help.use1" /><T as="li" k="help.use2" /><T as="li" k="help.use3" /></ol>
     <T as="p" k="help.use4" />
-    <T as="a" k="help.cta" class="btn go" href="app.html" />
+    <T as="a" k="help.cta" class="btn go" href={to('app')} />
     <T as="h2" k="help.fix" />
     <T as="p" k="help.fixb" />
     <T as="h2" k="help.install" id="install" />

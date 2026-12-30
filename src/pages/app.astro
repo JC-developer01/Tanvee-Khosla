@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
 import T from '../components/T.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import EraseDialog from '../components/EraseDialog.astro';
@@ -8,14 +9,16 @@ import { tr } from '../i18n';
 <Base page="app">
   <T as="p" k="app.nodb" class="notice" id="nodb" hidden />
 
-  <section id="setup" class="first" hidden>
+  <section id="setup" class="first" data-live hidden>
+    <Figure who="home" />
     <T as="h1" k="app.pick" />
     <LangSwitch size="huge" />
     <T as="p" k="app.pickb" />
     <T as="button" k="app.next" type="button" class="btn go" id="setup-next" />
   </section>
 
-  <section id="example" class="first" hidden>
+  <section id="example" class="first" data-live hidden>
+    <Figure who="student" pose="desk" />
     <T as="h1" k="app.ex" />
     <table class="ledger marks">
       <thead><tr><td colspan="2"></td><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>

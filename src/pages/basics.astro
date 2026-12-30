@@ -1,43 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
+import { to } from '../paths';
+import PageHero from '../components/PageHero.astro';
+import Art from '../components/Art.astro';
+import Figure from '../components/Figure.astro';
 import T from '../components/T.astro';
 ---
 <Base page="basics">
-  <div class="read">
-    <T as="h1" k="basics.h1" />
-    <T as="p" k="basics.sub" class="lead" />
-  </div>
-  <article class="read piece" id="needs">
+  <PageHero title="basics.h1" lead="basics.sub" tone="sun"><Figure who="teacher" /></PageHero>
+  <article class="read piece topic needs" id="needs" data-reveal>
+    <Art name="house" class="bob" />
     <T as="h2" k="basics.a1" />
     <T as="p" k="basics.a1p1" />
     <T as="p" k="basics.a1p2" />
     <T as="p" k="basics.a1p3" class="try" />
     <T as="a" k="basics.next" class="btn quiet" href="#wants" title="basics.a2" />
   </article>
-  <article class="read piece" id="wants">
+  <article class="read piece topic wants" id="wants" data-reveal>
+    <Art name="juice" class="bob" />
     <T as="h2" k="basics.a2" />
     <T as="p" k="basics.a2p1" />
     <T as="p" k="basics.a2p2" />
     <T as="p" k="basics.a2p3" class="try" />
     <T as="a" k="basics.next" class="btn quiet" href="#saving" title="basics.a3" />
   </article>
-  <article class="read piece" id="saving">
+  <article class="read piece topic saving" id="saving" data-reveal>
+    <Art name="gullak" class="bob" />
     <T as="h2" k="basics.a3" />
     <T as="p" k="basics.a3p1" />
     <T as="p" k="basics.a3p2" />
     <T as="p" k="basics.a3p3" class="try" />
     <T as="a" k="basics.next" class="btn quiet" href="#small" title="basics.a4" />
   </article>
-  <article class="read piece" id="small">
+  <article class="read piece topic small" id="small" data-reveal>
+    <Art name="samosa" class="bob" />
     <T as="h2" k="basics.a4" />
     <T as="p" k="basics.a4p1" />
     <T as="p" k="basics.a4p2" />
     <T as="p" k="basics.a4p3" class="try" />
-    <T as="a" k="nav.app" class="btn go" href="app.html" />
+    <T as="a" k="nav.app" class="btn go" href={to('app')} />
   </article>
   <section class="read piece">
     <T as="h2" k="basics.sheet" />
     <T as="p" k="basics.sheetb" />
-    <T as="a" k="home.w4link" class="btn quiet" href="sheet.html" />
+    <T as="a" k="home.w4link" class="btn quiet" href={to('sheet')} />
   </section>
 </Base>

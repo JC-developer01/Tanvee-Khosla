@@ -2,7 +2,7 @@
 
 A simple money diary in Hindi and English: a website that explains the idea, plus the app itself. Entries stay on the user's own device.
 
-**Built with** Astro (static pages and components), TypeScript, plain CSS, IndexedDB for entries and a service worker for offline use.
+**Built with** Astro (static pages and components), TypeScript, GSAP (home page animation), plain CSS, IndexedDB for entries and a service worker for offline use.
 
 ## Run it
 
@@ -28,11 +28,13 @@ There is no server and no database, so any static host works.
 | Any wording | `src/i18n/en.json` and `src/i18n/hi.json` |
 | Feedback email address | `src/config.ts`; until it is set, the form copies the message instead |
 | Results of the pocket money test | `story.r1`, `story.r2`, `story.r3` in both language files; the section appears once they are filled in |
-| Example week (home page and printable sheet) | `src/data/sample-week.json`, and the snack count in `home.found` |
+| Example week (printable sheet) | `src/data/sample-week.json` |
 | Pages | `src/pages/` |
 | Header, menu and footer | `src/layouts/Base.astro` |
 | Shared pieces | `src/components/` |
-| Colours and layout | `src/styles/global.css` |
+| Colours and layout | `src/styles/`: `global.css` (basics and app), `site.css` (figures, page headers, motion), `home.css`, `phone.css` (phones only: tab bar, swipe rows) |
+| Figures and snack drawings | `src/components/Figure.astro` and `Art.astro` |
+| Home page animation | `src/scripts/home.ts`; `motion.ts` handles the Pause animations button |
 | The diary app | `src/scripts/app.ts`; totals and dates are in `logic.ts`, storage in `db.ts` |
 | Offline use | `src/sw.js` and `src/integrations/offline.ts` |
 

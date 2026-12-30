@@ -1,13 +1,22 @@
 ---
 import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/phone.css';
 import T from '../components/T.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import { en, tr, type Key } from '../i18n';
+import { base, to, type Page } from '../paths';
 
-interface Props { page: 'home' | 'story' | 'basics' | 'sheet' | 'help' | 'privacy' | 'contact' | 'app' }
+interface Props { page: Page }
 const { page } = Astro.props;
 const nav = ['home', 'story', 'basics', 'help', 'privacy', 'contact', 'app'] as const;
-const href = (p: string) => (p === 'home' ? 'index.html' : `${p}.html`);
+// Phones get these within thumb reach. Help, Privacy and Feedback open from More.
+const tabs = [
+  ['home', 'nav.home', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'],
+  ['story', 'tab.story', 'M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5'],
+  ['app', 'tab.app', 'M12 5v14M5 12h14'],
+  ['basics', 'tab.basics', 'M12 6C9 4 6 4 3 4v14c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 2zM12 6v14'],
+] as const;
 const title: Key = `${page}.title`;
 ---
 <!DOCTYPE html>
@@ -18,9 +27,9 @@ const title: Key = `${page}.title`;
     <title data-i18n={title}>{en[title]}</title>
     <meta name="description" {...tr(`content:${page}.desc`)} />
     <meta name="theme-color" content="#14573A" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" href="img/icon-192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="img/icon-180.png" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="icon" href={`${base}img/icon-192.png`} type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}img/icon-180.png`} />
     <script is:inline>
       // Runs before the page is drawn, so Hindi readers do not see a flash of English.
       (() => {
@@ -35,14 +44,14 @@ const title: Key = `${page}.title`;
       })();
     </script>
   </head>
-  <body class={`page-${page}`}>
+  <body class={`page-${page}`} data-base={base}>
     <T as="a" k="skip" class="skip" href="#main" />
     <header class="top">
-      <T as="a" k="app.name" class="brand" href="index.html" />
+      <T as="a" k="app.name" class="brand" href={to('home')} />
       <LangSwitch />
-      <T as="button" k="menu" type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" />
+      <T as="button" k="menu" type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="nav" />
       <nav id="nav" {...tr('aria-label:nav.label')}>
-        {nav.map(p => <T as="a" k={`nav.${p}`} href={href(p)} class={p === 'app' ? 'nav-app' : undefined} aria-current={p === page ? 'page' : undefined} />)}
+        {nav.map(p => <T as="a" k={`nav.${p}`} href={to(p)} class:list={[{ 'nav-app': p === 'app', 'in-tabs': ['home', 'story', 'basics', 'app'].includes(p), 'sheet-first': p === 'help' }]} aria-current={p === page ? 'page' : undefined} />)}
       </nav>
     </header>
     <main id="main" tabindex="-1">
@@ -50,8 +59,21 @@ const title: Key = `${page}.title`;
     </main>
     <footer class="foot">
       <T as="p" k="foot.line" />
-      <p>{(['privacy', 'contact', 'help'] as const).map(p => <T as="a" k={`nav.${p}`} href={href(p)} />)}</p>
+      <p>{(['privacy', 'contact', 'help'] as const).map(p => <T as="a" k={`nav.${p}`} href={to(p)} />)}</p>
+      <T as="button" k="motion.stop" type="button" id="motion" class="motion-btn" />
     </footer>
+    {page !== 'app' && (
+      <nav class="tabbar" {...tr('aria-label:tab.label')}>
+        {tabs.map(([p, key, icon]) => (
+          <a href={to(p)} class={p === 'app' ? 'tab-app' : undefined} aria-current={p === page ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg><T k={key} />
+          </a>
+        ))}
+        <button type="button" data-menu aria-expanded="false" aria-controls="nav" class:list={[{ on: ['help', 'privacy', 'contact', 'sheet'].includes(page) }]}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" class="dots3" /></svg><T k="tab.more" />
+        </button>
+      </nav>
+    )}
     <slot name="end" />
     <script>
       import '../scripts/common';

@@ -1,0 +1,121 @@
+/* Phones only. Nothing outside the media query except hiding phone parts elsewhere. */
+.tabbar, .swipe-dots { display: none; }
+
+@media (max-width: 47.99rem) {
+  :root { --bar: calc(4.3rem + env(safe-area-inset-bottom)); }
+  body { font-size: 1rem; }
+  body:not(.page-app) { padding-bottom: var(--bar); }
+  button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .top { padding-block: .45rem; }
+  .top .lang button { min-height: 2.75rem; }
+  body:not(.page-app) .menu-btn { display: none; }
+
+  /* Tab bar */
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 9; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--bar); padding: 0 .25rem env(safe-area-inset-bottom); background: var(--leaf); border-top: 1px solid var(--rule); }
+  .tabbar > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--soft); font-size: .8rem; font-weight: 650; line-height: 1.35; text-decoration: none; }
+  .tabbar svg { width: 1.65rem; height: 1.65rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar .dots3 { stroke-width: 4; }
+  .tabbar :is([aria-current], .on, [aria-expanded=true]) { color: var(--green); font-weight: 800; }
+  .tabbar :is([aria-current], .on) svg { fill: var(--mint); }
+  .tabbar .tab-app { color: var(--green); font-weight: 800; }
+  .tabbar .tab-app svg { width: 3.4rem; height: 3.4rem; margin-top: -1.65rem; padding: .8rem; border-radius: 50%; background: var(--orange); color: #fff; stroke-width: 2.8; border: 4px solid var(--paper); box-sizing: border-box; }
+  .tabbar > :active svg { transform: scale(.88); }
+
+  /* More: a sheet that rises from the tab bar */
+  body:not(.page-app) #nav.open { position: fixed; inset: auto 0 var(--bar); display: grid; padding: .75rem 1.25rem 1rem; background: var(--leaf); border: 0; border-radius: 1.5rem 1.5rem 0 0; }
+  body:not(.page-app) #nav a { min-height: 3.5rem; display: flex; align-items: center; font-size: 1.15rem; font-weight: 650; }
+  body:not(.page-app) #nav a:last-of-type, body:not(.page-app) #nav a[href*="contact"] { border: 0; }
+  body:not(.page-app) #nav .in-tabs { display: none; }
+  .moving #nav.open { animation: up .25s ease-out; }
+  .menu-open body:not(.page-app)::after { content: ""; position: fixed; inset: 0; z-index: 8; background: rgb(20 40 30 / .5); }
+  .toast { bottom: calc(7rem + env(safe-area-inset-bottom)); }
+
+  /* Opening: headline, the game and the button in one screen */
+  .hero { padding: .25rem 1.25rem 2.25rem; gap: 0; justify-items: center; text-align: center; }
+  .hero-text { display: contents; }
+  .hero h1 { font-size: clamp(2.1rem, 10.500vw, 2.9rem); line-height: 1.04; }
+  .hero h1:lang(hi), :lang(hi) .hero h1 { font-size: clamp(1.75rem, 8.400vw, 2.4rem); line-height: 1.35; }
+  .hero h1 .hl { margin-inline: auto; }
+  .hero .lead { margin-top: .8rem; font-size: 1.05rem; line-height: 1.45; max-width: 32ch; }
+  .stage { order: 1; margin-top: .9rem; width: min(100%, 21rem, 38.5svh); min-width: 17.5rem; aspect-ratio: 1 / 1.14; margin-bottom: 1.5rem; }
+  .snack-btn.chai { top: 29%; } .snack-btn.juice { top: 2%; } .snack-btn.chips { top: 33%; }
+  .demo-note { bottom: -1.3rem; inset-inline: -2rem; font-size: .85rem; } .page-card { bottom: 3%; } .page-top { gap: .5rem; } .page-top > * { white-space: nowrap; }
+  .stage .figure { bottom: 33%; }
+  html[lang=en] .scribble { left: 29%; width: 42%; }
+  .hero-go { order: 2; display: block; width: 100%; margin: .9rem 0 .4rem; }
+  .hero-go > div { display: none; } /* the language switch is already in the header */
+  .hero-go .btn { width: 100%; min-height: 3.6rem; font-size: 1.15rem; }
+  .hero-text > .small { order: 3; }
+  .page-card { text-align: left; }
+  .tally { min-height: 1.9rem; } .tally .art { width: 1.4rem; }
+  .page-sum { font-size: .9rem; } .page-sum strong { font-size: 1.8rem; }
+
+  /* Smaller, quicker sections */
+  .page-home h2 { font-size: clamp(1.75rem, 8vw, 2.2rem); }
+  .page-home h2:lang(hi) { font-size: clamp(1.55rem, 6.800vw, 1.95rem); }
+  .steps, .who, .not { padding-block: 2.75rem; }
+  .scrolly { height: 270vh; }
+  .scrolly .pattern-in { padding-block: 4rem calc(var(--bar) + .75rem); gap: .8rem; }
+  .scrolly .cal { max-width: min(100%, 43svh); }
+  .scrolly .captions { margin-top: .4rem; font-size: 1.15rem; }
+  .scrolly .meter { font-size: min(19vw, 10svh); line-height: 1.05 !important; }
+  .scrolly .pend { line-height: 1.4; }
+
+  /* Swipe rows */
+  [data-swipe] { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: .8rem !important; margin: 1.1rem -1.25rem 0 !important; padding: 0 1.25rem .25rem !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * { flex: 0 0 80%; max-width: 20rem; scroll-snap-align: start; opacity: 1 !important; transform: none !important; }
+  .swipe-dots { display: flex; justify-content: center; gap: .45rem; margin-top: 1rem; }
+  .swipe-dots i { width: .55rem; height: .55rem; border-radius: 1rem; background: currentColor; opacity: .25; transition: width .25s, opacity .25s; }
+  .swipe-dots .on { width: 1.6rem; opacity: 1; }
+  .steps li { padding: 1.1rem 1.2rem 1.3rem; border-radius: 1.6rem; }
+  .steps .scene { height: 12.5rem; } .steps .pot { width: 8.5rem; left: calc(50% - 4.25rem); }
+  .steps h3 { font-size: 1.35rem; margin: .9rem 0 .25rem; }
+  .tiles .art { width: 3.1rem; }
+  .chart i { height: 2rem; } .chart span { grid-template-columns: 3.2rem 1fr; }
+  .card { padding: 1.1rem 1.2rem 1.3rem; border-radius: 1.6rem; }
+  .card .figure { width: 9rem; margin-bottom: .8rem; } .card h3 { font-size: 1.25rem; }
+
+  .storyband .wrap { padding-block: 2.5rem 0; gap: .5rem; }
+  .storyband p { font-size: clamp(1.7rem, 7.800vw, 2.2rem); margin-bottom: 1.1rem; }
+  .storyband p:lang(hi), :lang(hi) .storyband p { font-size: clamp(1.5rem, 6.600vw, 1.9rem); }
+  .orbit { width: 15.5rem; } .orbit .figure { margin-top: 1rem; }
+
+  .shots { padding-block: 2.75rem; }
+  .phones > figure { flex-basis: 68%; } figure:first-child img, figure:last-child img { transform: none; }
+  figure img { border-width: 6px; border-radius: 1.6rem; } figcaption { margin-top: .9rem; font-size: 1rem; }
+
+  .not ul { gap: .5rem; margin: 1.1rem 0; } .not li { font-size: 1.05rem; padding: .3rem 1rem; border-width: 2px; }
+  .finale { padding-top: 2.5rem; } .finale .btn { font-size: 1.15rem; min-height: 3.6rem; margin-top: 1rem; } .crowd { margin-top: 1.25rem; margin-bottom: -1.25rem; }
+  .foot { padding: 1.25rem; text-align: center; } .foot a { margin: 0 .6rem; }
+
+  /* Inner pages: title and figure side by side */
+  .page-hero { grid-template-columns: 1fr 7.2rem; gap: .5rem; padding: 1.4rem 0 0 1.2rem; border-radius: 1.6rem; min-height: 11rem; }
+  .page-hero-text { align-self: center; padding-bottom: 1.3rem; min-width: 0; }
+  .page-hero h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.1; }
+  .page-hero h1:lang(hi) { font-size: clamp(1.5rem, 6.600vw, 1.9rem); }
+  .page-hero .lead { font-size: 1rem; line-height: 1.5; margin-top: .5rem; }
+  .page-hero-art { width: 7.8rem; margin: 0 .3rem -1.1rem 0; justify-self: end; }
+  .page-hero-art > .art { width: 6rem; margin: 0 0 2.6rem .6rem; }
+  .read { padding-top: 1.4rem; } .read > h2 { margin-top: 1.9rem; } .read:last-child { padding-bottom: 2.5rem; }
+  .read > .btn, #feedback .btn { width: 100%; }
+  .topic { margin-top: .9rem; padding: 1.2rem 1.1rem 1.3rem !important; border-radius: 1.6rem; }
+  #again { min-height: 2.6rem; padding-inline: .7rem; font-size: .82rem; } .card a { padding: .55rem 0; margin-top: 0; }
+  .topic > h2 { margin-top: 0 !important; font-size: 1.6rem; padding-right: 5rem; min-height: 3.4rem; display: flex; align-items: center; } .topic .art { width: 4rem; top: .9rem; }
+  .topic + .read:not(.topic) { padding-top: 2rem; }
+  .kinds label { min-height: 3rem; }
+
+  /* The diary */
+  .first { padding-top: .5rem; gap: 1rem; } .first > .figure { width: 8.5rem; height: 8.5rem; } .first h1 { font-size: 1.8rem; }
+  #diary { padding: .25rem 1rem 8.5rem; }
+  .balance { background: var(--green); color: #fff; border-radius: 1.5rem; padding: 1rem 1.25rem 1.1rem; } .balance .small { color: #CFE8D8; } .balance strong { font-size: 2.6rem; }
+  .diary-main > * { margin-top: 1.5rem; } .diary-main > .tabs { margin-top: 1rem; }
+  .tabs { border: 0; background: var(--leaf); border-radius: 99rem; padding: .25rem; } .tabs button { border-radius: 99rem; min-height: 2.75rem; }
+  .diary-main > .when { margin-top: .35rem; } .diary-main > .sums { margin-top: 0; border-radius: 1.1rem; }
+  .add { padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); } .big { min-height: 4.1rem; font-size: 1.1rem; }
+  .records .btn { width: 100%; }
+  .entry-body { padding-inline: 1rem; } .cats { grid-template-columns: repeat(3, 1fr); } .cats label { min-height: 4.5rem; font-size: .9rem; }
+  .entry-body label[for], .entry-body fieldset { margin-top: .9rem; } .amount input { min-height: 3.4rem; }
+}
+/* Very short screens, such as a phone turned sideways */
+@media (max-width: 47.99rem) and (max-height: 26rem) { .top { position: static; } }

@@ -1,0 +1,57 @@
+---
+// Small illustrations, drawn by hand in SVG. Decorative, so hidden from screen readers.
+interface Props { name: 'samosa' | 'chips' | 'juice' | 'chai' | 'coin' | 'gullak' | 'house' | 'lock'; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class:list={['art', cls]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  {name === 'samosa' && <>
+    <path d="M50 10c5 0 9 3 12 8l31 54c5 9 0 17-10 17H17C7 89 2 81 7 72l31-54c3-5 7-8 12-8z" fill="#E9A23B" />
+    <path d="M50 10c5 0 9 3 12 8l31 54c5 9 0 17-10 17H62C70 62 64 34 50 10z" fill="#D0832A" />
+    <path d="M12 80q6-7 12 0t12 0 12 0 12 0 12 0 14 0" fill="none" stroke="#9A5514" stroke-width="3.500" stroke-linecap="round" />
+    <path d="M42 34l-6 11M34 56l-4 7M48 52l-3 6" stroke="#FBD08A" stroke-width="4" stroke-linecap="round" />
+  </>}
+  {name === 'chips' && <>
+    <path d="M20 12l6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5-3 38 3 38-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5 3-38z" fill="#DD6B20" />
+    <path d="M62 17l6-5 6 5 6-5-3 38 3 38-6-5-6 5z" fill="#B4480C" />
+    <circle cx="49" cy="52" r="20" fill="#FFF4DF" />
+    <path d="M36 54c2-14 22-18 27-6 3 9-9 17-18 15-6-1-9-4-9-9z" fill="#F5B82E" />
+    <path d="M43 54q6-7 13-5" fill="none" stroke="#C98A12" stroke-width="2.500" stroke-linecap="round" />
+  </>}
+  {name === 'juice' && <>
+    <path d="M56 32l10-26h14" fill="none" stroke="#14573A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M22 26h56l-7 61c-1 4-3 6-7 6H36c-4 0-6-2-7-6z" fill="#DCEEE4" />
+    <path d="M25 42q12-6 25 0t26 0l-5 44c0 3-3 5-6 5H35c-3 0-5-2-6-5z" fill="#F28C28" />
+    <path d="M32 50l4 30" stroke="#FFC27A" stroke-width="5" stroke-linecap="round" />
+    <circle cx="24" cy="27" r="15" fill="#F28C28" /><circle cx="24" cy="27" r="11" fill="#FFD9A0" />
+    <path d="M24 17v20M14 27h20M17 20l14 14M31 20L17 34" stroke="#F28C28" stroke-width="2" />
+  </>}
+  {name === 'chai' && <>
+    <g class="steam" fill="none" stroke="#9DB3A8" stroke-width="4" stroke-linecap="round"><path d="M38 28q-6-7 0-13t0-12" /><path d="M56 28q-6-7 0-13t0-12" /></g>
+    <path d="M22 36h52l-7 50c-1 5-4 7-8 7H37c-4 0-7-2-8-7z" fill="#B9603A" />
+    <path d="M58 36h16l-7 50c-1 5-4 7-8 7h-8c6-16 8-36 7-57z" fill="#98482A" />
+    <ellipse cx="48" cy="37" rx="26" ry="7" fill="#D88A5E" /><ellipse cx="48" cy="38" rx="21" ry="4.500" fill="#8A4B20" />
+    <path d="M27 58h42M29 70h38" stroke="#D88A5E" stroke-width="3" />
+  </>}
+  {name === 'coin' && <>
+    <circle cx="50" cy="50" r="44" fill="#D9940F" /><circle cx="47" cy="47" r="42" fill="#F5B82E" /><circle cx="47" cy="47" r="33" fill="none" stroke="#D9940F" stroke-width="3" />
+    <path d="M34 31h27M34 42h27M37 31c18 0 18 21 0 21h-2l20 17" fill="none" stroke="#8A5A00" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {name === 'gullak' && <>
+    <path d="M42 14c0-9 16-9 16 0l2 7c21 5 34 19 34 38 0 20-17 34-44 34S6 79 6 59c0-19 13-33 34-38z" fill="#C8643A" />
+    <path d="M58 14l2 7c21 5 34 19 34 38 0 20-17 34-44 34 30-12 34-52 8-79z" fill="#A54C28" />
+    <rect x="33" y="33" width="32" height="6" rx="3" fill="#4A1E0D" />
+    <path d="M11 55q10 8 20 0t20 0 20 0 18 0" fill="none" stroke="#FFE1C2" stroke-width="3.500" stroke-linecap="round" />
+    <g fill="#F5B82E"><circle cx="22" cy="70" r="3" /><circle cx="36" cy="74" r="3" /><circle cx="51" cy="75" r="3" /><circle cx="66" cy="74" r="3" /><circle cx="80" cy="69" r="3" /></g>
+  </>}
+  {name === 'house' && <>
+    <path d="M16 46h68v44H16z" fill="#FFF4DF" /><path d="M66 46h18v44H66z" fill="#EBD9B8" />
+    <path d="M50 10L4 48h92z" fill="#DD6B20" /><path d="M50 10l46 38H72z" fill="#B4480C" />
+    <rect x="42" y="62" width="18" height="28" rx="2" fill="#14573A" /><circle cx="56" cy="77" r="1.800" fill="#F5B82E" />
+    <rect x="22" y="56" width="13" height="13" rx="2" fill="#7FB69A" /><rect x="68" y="56" width="11" height="13" rx="2" fill="#7FB69A" />
+  </>}
+  {name === 'lock' && <>
+    <path class="shackle" d="M30 46V32a20 20 0 0 1 40 0v14" fill="none" stroke="#1C2B24" stroke-width="9" stroke-linecap="round" />
+    <rect x="16" y="42" width="68" height="50" rx="12" fill="#F5B82E" /><path d="M66 42h6c8 0 12 4 12 12v26c0 8-4 12-12 12h-6z" fill="#D9940F" />
+    <circle cx="48" cy="63" r="7" fill="#1C2B24" /><path d="M48 66v11" stroke="#1C2B24" stroke-width="6" stroke-linecap="round" />
+  </>}
+</svg>

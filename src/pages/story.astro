@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { to } from '../paths';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
 import T from '../components/T.astro';
 import { en } from '../i18n';
 ---
 <Base page="story">
+  <PageHero title="story.h1" lead="story.p1" tone="green"><Figure who="student" /></PageHero>
   <article class="read">
-    <T as="h1" k="story.h1" />
-    <T as="p" k="story.p1" class="lead" />
     <T as="p" k="story.p2" />
     {en['story.r1'] && (
     <section class="result">
@@ -23,6 +25,6 @@ import { en } from '../i18n';
     <T as="p" k="story.p4" />
     <T as="p" k="story.p5" />
     <T as="p" k="story.sign" class="sign" />
-    <T as="a" k="story.cta" class="btn go" href="app.html" />
+    <T as="a" k="story.cta" class="btn go" href={to('app')} />
   </article>
 </Base>

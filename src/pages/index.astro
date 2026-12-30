@@ -1,70 +1,121 @@
 ---
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
+import { base, to } from '../paths';
 import T from '../components/T.astro';
+import Art from '../components/Art.astro';
+import Figure from '../components/Figure.astro';
 import LangSwitch from '../components/LangSwitch.astro';
-import SampleRows from '../components/SampleRows.astro';
-import { sample } from '../data/sample';
-import { tr } from '../i18n';
+import { en, tr } from '../i18n';
+const snacks = [['samosa', 20], ['juice', 35], ['chips', 20], ['chai', 10]] as const;
+const people = [['student', 'home.w1'], ['home', 'home.w2'], ['vendor', 'home.w3'], ['teacher', 'home.w4']] as const;
 ---
 <Base page="home">
   <section class="hero">
     <div class="hero-text">
-      <T as="h1" k="home.h1" />
+      <h1><span class="hl"><T k="home.h1a" /></span> <span class="hl two"><T k="home.h1b" /><svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 3 110 4 150 9s96 5 146-4" pathLength="1" /></svg></span></h1>
       <T as="p" k="home.sub" class="lead" />
-      <T as="p" k="home.pick" class="pick-label" id="pick" />
-      <LangSwitch size="large" aria-labelledby="pick" />
-      <T as="a" k="home.cta" class="btn go" href="app.html" />
+      <div class="hero-go">
+        <T as="a" k="home.cta" class="btn go" href={to('app')} />
+        <div><T as="p" k="home.pick" class="small" id="pick" /><LangSwitch size="large" aria-labelledby="pick" /></div>
+      </div>
       <T as="p" k="home.free" class="small" />
     </div>
-    <div class="book">
-      <div class="leaf">
-        <table class="ledger marks">
-          <T as="caption" k="home.example" />
-          <thead><tr><td colspan="2"></td><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>
-          <tbody><SampleRows /></tbody>
-        </table>
-        <p class="found"><T as="span" k="home.found" /><strong>₹{sample.snacks}</strong></p>
+    <div class="stage" id="stage" data-live>
+      <div class="sun-disc"></div>
+      <Figure who="student" pose="desk" />
+      {snacks.map(([name, price]) => (
+        <button type="button" class={`snack-btn ${name}`} data-snack={name} data-price={price} aria-label={`Write down: ${en[`sample.${name}`]}, ₹${price}`}>
+          <span class="floaty"><Art name={name} /><b>₹{price}</b></span>
+        </button>
+      ))}
+      <T as="p" k="home.tap" class="hint" />
+      <div class="page-card" id="page-card">
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="page-top"><T k="home.page" /><T as="button" k="home.again" type="button" id="again" hidden /></div>
+        <p class="tally" id="tally" aria-hidden="true"></p>
+        <p class="page-sum" role="status"><span id="count">{en['home.c0']}</span> <strong id="total">₹0</strong></p>
       </div>
+      <T as="p" k="home.play" class="small demo-note" />
+    </div>
+  </section>
+
+  <section class="pattern" id="pattern">
+    <div class="pattern-in">
+      <div class="pattern-text">
+        <T as="h2" k="home.ph" />
+        <div class="captions">
+          <p><T k="home.p1" /><b>₹20</b></p>
+          <p><T k="home.p2" /><b>₹140</b></p>
+          <p><T k="home.p3" /><b>₹600</b></p>
+        </div>
+        <strong class="meter" id="meter" aria-hidden="true">₹20</strong>
+        <T as="p" k="home.pend" class="pend" />
+      </div>
+      <div class="cal" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <span><em>{i + 1}</em><Art name="samosa" /></span>)}</div>
     </div>
   </section>
 
   <section class="steps wrap">
-    <T as="h2" k="home.steps" />
-    <ol>
-      <li><T as="h3" k="home.s1" /><T as="p" k="home.s1b" /></li>
-      <li><T as="h3" k="home.s2" /><T as="p" k="home.s2b" /></li>
-      <li><T as="h3" k="home.s3" /><T as="p" k="home.s3b" /></li>
+    <T as="h2" k="home.steps" data-reveal />
+    <ol data-swipe>
+      <li class="s-in" data-reveal data-live>
+        <div class="scene"><Art name="coin" class="drop d1" /><Art name="coin" class="drop d2" /><Art name="gullak" class="pot" /></div>
+        <T as="h3" k="home.s1" /><T as="p" k="home.s1b" />
+      </li>
+      <li class="s-out" data-reveal data-live>
+        <div class="scene tiles">{(['samosa', 'house', 'juice', 'chips', 'chai', 'coin'] as const).map(n => <span><Art name={n} /></span>)}<i class="finger"></i></div>
+        <T as="h3" k="home.s2" /><T as="p" k="home.s2b" />
+      </li>
+      <li class="s-see" data-reveal data-live>
+        <div class="scene chart"><span><Art name="samosa" /><i></i></span><span><Art name="house" /><i></i></span><span><Art name="juice" /><i></i></span></div>
+        <T as="h3" k="home.s3" /><T as="p" k="home.s3b" />
+      </li>
     </ol>
   </section>
 
   <section class="storyband">
     <div class="wrap">
-      <T as="p" k="home.story" />
-      <T as="a" k="home.storylink" href="story.html" />
-    </div>
-  </section>
-
-  <section class="shots wrap">
-    <T as="h2" k="home.shots" />
-    <div class="shot-row">
-      <figure><img src="img/week-en.jpg" data-lang-src="img/week-{lang}.jpg" width="780" height="1500" loading="lazy" {...tr('alt:home.alt1')}><T as="figcaption" k="home.shot1" /></figure>
-      <figure><img src="img/add-en.jpg" data-lang-src="img/add-{lang}.jpg" width="780" height="1500" loading="lazy" {...tr('alt:home.alt2')}><T as="figcaption" k="home.shot2" /></figure>
+      <div data-reveal><T as="p" k="home.story" /><T as="a" k="home.storylink" class="btn light" href={to('story')} /></div>
+      <div class="orbit" data-live aria-hidden="true"><Figure who="student" /><Art name="samosa" class="o1" /><Art name="chips" class="o2" /><Art name="juice" class="o3" /><Art name="chai" class="o4" /></div>
     </div>
   </section>
 
   <section class="who wrap">
-    <T as="h2" k="home.who" />
-    <dl>
-      <div><T as="dt" k="home.w1" /><T as="dd" k="home.w1b" /></div>
-      <div><T as="dt" k="home.w2" /><T as="dd" k="home.w2b" /></div>
-      <div><T as="dt" k="home.w3" /><T as="dd" k="home.w3b" /></div>
-      <div><T as="dt" k="home.w4" /><dd><T as="span" k="home.w4b" /> <T as="a" k="home.w4link" href="sheet.html" /></dd></div>
-    </dl>
+    <T as="h2" k="home.who" data-reveal />
+    <ul data-swipe>
+      {people.map(([who, key]) => (
+        <li class={`card ${who}`} data-reveal data-live>
+          <Figure who={who} />
+          <T as="h3" k={key} /><T as="p" k={`${key}b`} />
+          {who === 'teacher' && <T as="a" k="home.w4link" href={to('sheet')} />}
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="not wrap">
+  <section class="shots">
+    <div class="wrap">
+      <T as="h2" k="home.shots" data-reveal />
+      <div class="phones" data-swipe>
+        <figure data-reveal><img src={`${base}img/week-en.jpg`} data-lang-src={`${base}img/week-{lang}.jpg`} width="780" height="1500" loading="lazy" {...tr('alt:home.alt1')} /><T as="figcaption" k="home.shot1" /></figure>
+        <figure data-reveal><img src={`${base}img/add-en.jpg`} data-lang-src={`${base}img/add-{lang}.jpg`} width="780" height="1500" loading="lazy" {...tr('alt:home.alt2')} /><T as="figcaption" k="home.shot2" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="not wrap" data-reveal>
     <T as="h2" k="home.not" />
-    <T as="p" k="home.notb" />
-    <T as="a" k="home.cta" class="btn go" href="app.html" />
+    <ul>{([1, 2, 3, 4, 5] as const).map(n => <T as="li" k={`home.no${n}`} />)}</ul>
+    <T as="p" k="home.notb" class="lead" />
+  </section>
+
+  <section class="finale" data-live>
+    <div class="crowd" aria-hidden="true">{people.map(([who]) => <Figure who={who} />)}</div>
+    <div class="finale-text"><T as="h2" k="home.end" /><T as="a" k="home.cta" class="btn go" href={to('app')} /></div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/home';
+</script>

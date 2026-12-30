@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
     await Promise.all(FILES.map(async f => {
       const res = await fetch(f, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`Could not save ${f}`);
-      // Some hosts redirect page.html to /page. A redirected copy cannot be used to open a page, so make a clean one.
+      // Some hosts redirect story/index.html to /story/. A redirected copy cannot be used to open a page, so make a clean one.
       await cache.put(f, res.redirected ? new Response(await res.blob(), { headers: res.headers }) : res);
     }));
     await self.skipWaiting();
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
     let hit = await cache.match(e.request, { ignoreSearch: true });
     if (!hit && e.request.mode === 'navigate') {
       const path = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-      hit = await cache.match(path ? `${path}.html` : 'index.html');
+      hit = await cache.match(`${path && path.replace(/\/?$/, '/')}index.html`);
     }
     hit ||= await caches.match(e.request, { ignoreSearch: true });
     if (hit) return hit;

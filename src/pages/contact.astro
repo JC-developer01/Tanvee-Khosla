@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
 import T from '../components/T.astro';
 ---
 <Base page="contact">
+  <PageHero title="contact.h1" lead="contact.sub" tone="sky"><Figure who="home" /></PageHero>
   <div class="read">
-    <T as="h1" k="contact.h1" />
-    <T as="p" k="contact.sub" class="lead" />
     <form id="feedback" novalidate>
       <fieldset class="kinds">
         <T as="legend" k="contact.kind" />

@@ -1,0 +1,11 @@
+---
+// Coloured header with a figure, for the inner pages.
+import T from './T.astro';
+import type { Key } from '../i18n';
+interface Props { title: Key; lead?: Key; tone: 'green' | 'sun' | 'orange' | 'mint' | 'sky' }
+const { title, lead, tone } = Astro.props;
+---
+<header class:list={['page-hero', tone]}>
+  <div class="page-hero-text"><T as="h1" k={title} />{lead && <T as="p" k={lead} class="lead" />}</div>
+  <div class="page-hero-art" data-live><slot /></div>
+</header>
