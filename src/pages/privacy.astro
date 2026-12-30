@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import EraseDialog from '../components/EraseDialog.astro';
+---
+<Base page="privacy">
+  <div class="read">
+    <T as="h1" k="privacy.h1" />
+    <T as="p" k="privacy.sub" class="lead" />
+    <T as="h2" k="privacy.what" /><T as="p" k="privacy.whatb" />
+    <T as="h2" k="privacy.where" /><T as="p" k="privacy.whereb" />
+    <T as="h2" k="privacy.lose" /><T as="p" k="privacy.loseb" />
+    <T as="h2" k="privacy.not" /><T as="p" k="privacy.notb" />
+    <T as="p" k="privacy.host" />
+    <T as="p" k="privacy.fb" />
+    <T as="h2" k="privacy.del" /><T as="p" k="privacy.delb" />
+    <T as="button" k="privacy.btn" type="button" class="btn danger" data-erase-open />
+    <p role="status" id="erase-status" class="status"></p>
+  </div>
+  <EraseDialog slot="end" />
+</Base>

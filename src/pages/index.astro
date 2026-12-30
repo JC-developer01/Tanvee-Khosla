@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import SampleRows from '../components/SampleRows.astro';
+import { sample } from '../data/sample';
+import { tr } from '../i18n';
+---
+<Base page="home">
+  <section class="hero">
+    <div class="hero-text">
+      <T as="h1" k="home.h1" />
+      <T as="p" k="home.sub" class="lead" />
+      <T as="p" k="home.pick" class="pick-label" id="pick" />
+      <LangSwitch size="large" aria-labelledby="pick" />
+      <T as="a" k="home.cta" class="btn go" href="app.html" />
+      <T as="p" k="home.free" class="small" />
+    </div>
+    <div class="book">
+      <div class="leaf">
+        <table class="ledger marks">
+          <T as="caption" k="home.example" />
+          <thead><tr><td colspan="2"></td><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>
+          <tbody><SampleRows /></tbody>
+        </table>
+        <p class="found"><T as="span" k="home.found" /><strong>₹{sample.snacks}</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps wrap">
+    <T as="h2" k="home.steps" />
+    <ol>
+      <li><T as="h3" k="home.s1" /><T as="p" k="home.s1b" /></li>
+      <li><T as="h3" k="home.s2" /><T as="p" k="home.s2b" /></li>
+      <li><T as="h3" k="home.s3" /><T as="p" k="home.s3b" /></li>
+    </ol>
+  </section>
+
+  <section class="storyband">
+    <div class="wrap">
+      <T as="p" k="home.story" />
+      <T as="a" k="home.storylink" href="story.html" />
+    </div>
+  </section>
+
+  <section class="shots wrap">
+    <T as="h2" k="home.shots" />
+    <div class="shot-row">
+      <figure><img src="img/week-en.jpg" data-lang-src="img/week-{lang}.jpg" width="780" height="1500" loading="lazy" {...tr('alt:home.alt1')}><T as="figcaption" k="home.shot1" /></figure>
+      <figure><img src="img/add-en.jpg" data-lang-src="img/add-{lang}.jpg" width="780" height="1500" loading="lazy" {...tr('alt:home.alt2')}><T as="figcaption" k="home.shot2" /></figure>
+    </div>
+  </section>
+
+  <section class="who wrap">
+    <T as="h2" k="home.who" />
+    <dl>
+      <div><T as="dt" k="home.w1" /><T as="dd" k="home.w1b" /></div>
+      <div><T as="dt" k="home.w2" /><T as="dd" k="home.w2b" /></div>
+      <div><T as="dt" k="home.w3" /><T as="dd" k="home.w3b" /></div>
+      <div><T as="dt" k="home.w4" /><dd><T as="span" k="home.w4b" /> <T as="a" k="home.w4link" href="sheet.html" /></dd></div>
+    </dl>
+  </section>
+
+  <section class="not wrap">
+    <T as="h2" k="home.not" />
+    <T as="p" k="home.notb" />
+    <T as="a" k="home.cta" class="btn go" href="app.html" />
+  </section>
+</Base>

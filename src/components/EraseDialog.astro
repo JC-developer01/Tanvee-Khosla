@@ -1,0 +1,11 @@
+---
+import T from './T.astro';
+---
+<dialog id="erase" class="ask" aria-labelledby="erase-h">
+  <T as="h2" k="erase.h" id="erase-h" />
+  <T as="p" k="erase.b" />
+  <div class="row">
+    <T as="button" k="erase.no" type="button" class="btn quiet" data-erase-no autofocus />
+    <T as="button" k="erase.yes" type="button" class="btn danger" data-erase-yes />
+  </div>
+</dialog>

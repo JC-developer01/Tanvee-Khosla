@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+---
+<Base page="contact">
+  <div class="read">
+    <T as="h1" k="contact.h1" />
+    <T as="p" k="contact.sub" class="lead" />
+    <form id="feedback" novalidate>
+      <fieldset class="kinds">
+        <T as="legend" k="contact.kind" />
+        <label><input type="radio" name="kind" value="k1" checked> <T as="span" k="contact.k1" /></label>
+        <label><input type="radio" name="kind" value="k2"> <T as="span" k="contact.k2" /></label>
+        <label><input type="radio" name="kind" value="k3"> <T as="span" k="contact.k3" /></label>
+      </fieldset>
+      <T as="label" k="contact.where" for="fb-where" />
+      <input id="fb-where" type="text" maxlength="100" autocomplete="off">
+      <T as="label" k="contact.msg" for="fb-msg" />
+      <textarea id="fb-msg" rows="6" maxlength="1500" aria-describedby="fb-care fb-err"></textarea>
+      <T as="p" k="contact.care" class="small" id="fb-care" />
+      <p class="err" id="fb-err" role="alert"></p>
+      <button class="btn go" id="fb-send"></button>
+      <p class="small" id="fb-how"></p>
+      <p role="status" id="fb-status" class="status"></p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/contact';
+</script>

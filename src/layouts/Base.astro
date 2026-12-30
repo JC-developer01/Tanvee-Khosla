@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import T from '../components/T.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import { en, tr, type Key } from '../i18n';
+
+interface Props { page: 'home' | 'story' | 'basics' | 'sheet' | 'help' | 'privacy' | 'contact' | 'app' }
+const { page } = Astro.props;
+const nav = ['home', 'story', 'basics', 'help', 'privacy', 'contact', 'app'] as const;
+const href = (p: string) => (p === 'home' ? 'index.html' : `${p}.html`);
+const title: Key = `${page}.title`;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n={title}>{en[title]}</title>
+    <meta name="description" {...tr(`content:${page}.desc`)} />
+    <meta name="theme-color" content="#14573A" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="img/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="img/icon-180.png" />
+    <script is:inline>
+      // Runs before the page is drawn, so Hindi readers do not see a flash of English.
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('hisaab.lang'); } catch { /* private window */ }
+        const hindi = saved ? saved === 'hi' : navigator.languages.some(l => /^hi\b/i.test(l));
+        if (!hindi) return;
+        const root = document.documentElement;
+        root.lang = 'hi';
+        root.classList.add('wait');
+        setTimeout(() => root.classList.remove('wait'), 3000);
+      })();
+    </script>
+  </head>
+  <body class={`page-${page}`}>
+    <T as="a" k="skip" class="skip" href="#main" />
+    <header class="top">
+      <T as="a" k="app.name" class="brand" href="index.html" />
+      <LangSwitch />
+      <T as="button" k="menu" type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" />
+      <nav id="nav" {...tr('aria-label:nav.label')}>
+        {nav.map(p => <T as="a" k={`nav.${p}`} href={href(p)} class={p === 'app' ? 'nav-app' : undefined} aria-current={p === page ? 'page' : undefined} />)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="foot">
+      <T as="p" k="foot.line" />
+      <p>{(['privacy', 'contact', 'help'] as const).map(p => <T as="a" k={`nav.${p}`} href={href(p)} />)}</p>
+    </footer>
+    <slot name="end" />
+    <script>
+      import '../scripts/common';
+    </script>
+  </body>
+</html>

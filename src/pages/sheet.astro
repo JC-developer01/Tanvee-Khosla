@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import SampleRows from '../components/SampleRows.astro';
+import { sample } from '../data/sample';
+---
+<Base page="sheet">
+  <div class="read wide">
+    <T as="h1" k="sheet.h1" />
+    <T as="p" k="sheet.sub" class="lead" />
+    <T as="button" k="sheet.print" type="button" class="btn go" id="print" />
+    <section class="paper">
+      <table class="ledger">
+        <T as="caption" k="sheet.sample" />
+        <thead><tr><T as="th" k="sheet.day" scope="col" /><T as="th" k="sheet.what" scope="col" /><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>
+        <tbody><SampleRows /></tbody>
+        <tfoot><tr><td></td><T as="th" k="sheet.total" scope="row" /><td class="in">₹{sample.in}</td><td class="out">₹{sample.out}</td></tr></tfoot>
+      </table>
+      <T as="h2" k="sheet.talk" />
+      <ol class="plain"><T as="li" k="sheet.q1" /><T as="li" k="sheet.q2" /><T as="li" k="sheet.q3" /><T as="li" k="sheet.q4" /></ol>
+    </section>
+    <section class="paper newpage">
+      <table class="ledger blank">
+        <T as="caption" k="sheet.blank" />
+        <thead><tr><T as="th" k="sheet.day" scope="col" /><T as="th" k="sheet.what" scope="col" /><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>
+        <tbody>{(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map(d => (
+          <tr><T as="th" k={`day.${d}`} scope="row" rowspan="3" /><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+        ))}</tbody>
+        <tfoot><tr><td></td><T as="th" k="sheet.total" scope="row" /><td></td><td></td></tr></tfoot>
+      </table>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+---
+<Base page="help">
+  <div class="read">
+    <T as="h1" k="help.h1" />
+    <T as="h2" k="help.use" />
+    <ol class="plain"><T as="li" k="help.use1" /><T as="li" k="help.use2" /><T as="li" k="help.use3" /></ol>
+    <T as="p" k="help.use4" />
+    <T as="a" k="help.cta" class="btn go" href="app.html" />
+    <T as="h2" k="help.fix" />
+    <T as="p" k="help.fixb" />
+    <T as="h2" k="help.install" id="install" />
+    <T as="button" k="help.installbtn" type="button" class="btn quiet" id="install-btn" hidden />
+    <ul class="plain"><T as="li" k="help.android" /><T as="li" k="help.iphone" /></ul>
+    <T as="p" k="help.iphone2" class="try" />
+    <T as="h2" k="help.offline" />
+    <T as="p" k="help.offlineb" />
+    <T as="h2" k="help.data" />
+    <T as="p" k="help.dl" />
+    <T as="p" k="help.er" />
+  </div>
+</Base>

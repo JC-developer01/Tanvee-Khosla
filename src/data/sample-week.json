@@ -1,0 +1,10 @@
+[
+  ["mon", "sample.pocket", "in", 500, false],
+  ["mon", "sample.samosa", "out", 20, true],
+  ["tue", "sample.bus", "out", 30, false],
+  ["wed", "sample.chips", "out", 20, true],
+  ["thu", "sample.notebook", "out", 45, false],
+  ["thu", "sample.samosa", "out", 20, true],
+  ["fri", "sample.juice", "out", 35, true],
+  ["sat", "sample.chips", "out", 20, true]
+]

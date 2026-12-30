@@ -1,0 +1,11 @@
+---
+// To add a language, add it here, in src/i18n/index.ts and as a file in src/i18n/.
+import { tr } from '../i18n';
+interface Props { size?: 'large' | 'huge'; 'aria-labelledby'?: string }
+const { size, 'aria-labelledby': labelledby } = Astro.props;
+const label = labelledby ? { 'aria-labelledby': labelledby } : tr('aria-label:lang.label');
+---
+<div class:list={['lang', size]} role="group" {...label}>
+  <button type="button" data-set-lang="hi" lang="hi">हिंदी</button>
+  <button type="button" data-set-lang="en" lang="en">English</button>
+</div>

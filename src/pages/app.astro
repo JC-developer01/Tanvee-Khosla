@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import EraseDialog from '../components/EraseDialog.astro';
+import { tr } from '../i18n';
+---
+<Base page="app">
+  <T as="p" k="app.nodb" class="notice" id="nodb" hidden />
+
+  <section id="setup" class="first" hidden>
+    <T as="h1" k="app.pick" />
+    <LangSwitch size="huge" />
+    <T as="p" k="app.pickb" />
+    <T as="button" k="app.next" type="button" class="btn go" id="setup-next" />
+  </section>
+
+  <section id="example" class="first" hidden>
+    <T as="h1" k="app.ex" />
+    <table class="ledger marks">
+      <thead><tr><td colspan="2"></td><T as="th" k="app.came" scope="col" class="in" /><T as="th" k="app.went" scope="col" class="out" /></tr></thead>
+      <tbody><tr class="snack"><T as="th" k="app.today" scope="row" /><td><T as="span" k="sample.samosa" /></td><td class="in"></td><td class="out">₹20</td></tr></tbody>
+    </table>
+    <T as="p" k="app.exb" />
+    <T as="button" k="app.exgo" type="button" class="btn go" id="ex-go" />
+    <T as="button" k="app.exskip" type="button" class="btn quiet" id="ex-skip" />
+  </section>
+
+  <div id="diary" hidden>
+    <T as="h1" k="app.h1" class="vh" />
+    <div class="diary-side">
+      <section class="balance">
+        <T as="p" k="app.left" />
+        <strong id="left"></strong>
+        <T as="p" k="app.leftb" class="small" />
+        <T as="p" k="app.minus" class="small minus" id="minus" hidden />
+      </section>
+      <div class="add">
+        <button type="button" class="big in" data-add="in"><span aria-hidden="true">+</span><T as="b" k="app.in" /></button>
+        <button type="button" class="big out" data-add="out"><span aria-hidden="true">−</span><T as="b" k="app.out" /></button>
+      </div>
+    </div>
+    <div class="diary-main">
+      <div class="tabs" role="group" {...tr('aria-label:app.period')}>
+        <T as="button" k="app.today" type="button" data-period="day" />
+        <T as="button" k="app.week" type="button" data-period="week" />
+        <T as="button" k="app.month" type="button" data-period="month" />
+      </div>
+      <div class="when">
+        <button type="button" id="prev" {...tr('aria-label:app.prev')}>‹</button>
+        <h2 id="when" aria-live="polite"></h2>
+        <button type="button" id="next" {...tr('aria-label:app.nextp')}>›</button>
+      </div>
+      <dl class="sums">
+        <div class="in"><T as="dt" k="app.came" /><dd id="sum-in"></dd></div>
+        <div class="out"><T as="dt" k="app.went" /><dd id="sum-out"></dd></div>
+      </dl>
+      <section id="where">
+        <T as="h3" k="app.where" />
+        <ul class="bars" id="bars"></ul>
+        <T as="p" k="app.whereempty" id="bars-empty" />
+      </section>
+      <section id="review" class="review" hidden>
+        <T as="h3" k="app.review" />
+        <div id="review-body"></div>
+      </section>
+      <section>
+        <T as="h3" k="app.entries" />
+        <div id="entries"></div>
+        <T as="p" k="app.empty" id="empty" class="blankpage" />
+      </section>
+      <section class="records">
+        <T as="h3" k="app.records" />
+        <T as="p" k="app.recordsb" />
+        <T as="button" k="app.download" type="button" class="btn quiet" id="download" />
+        <T as="button" k="app.erase" type="button" class="btn text" data-erase-open />
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden><span></span><T as="button" k="app.undo" type="button" hidden /></div>
+
+  <dialog id="entry" class="entry" aria-labelledby="entry-h">
+    <form id="entry-form" novalidate>
+      <div class="entry-top">
+        <h2 id="entry-h"></h2>
+        <LangSwitch />
+        <button type="button" class="x" id="entry-close" {...tr('aria-label:app.close')}>×</button>
+      </div>
+      <div class="entry-body">
+        <T as="label" k="app.amount" for="amount" />
+        <div class="amount"><span aria-hidden="true">₹</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="14" aria-describedby="amount-err"></div>
+        <p class="err" id="amount-err" role="alert"></p>
+        <fieldset><legend id="cat-legend"></legend><div class="cats" id="cats"></div></fieldset>
+        <T as="label" k="app.note" for="note" />
+        <input id="note" type="text" maxlength="80" autocomplete="off">
+        <div class="two">
+          <div><T as="label" k="app.date" for="date" /><input id="date" type="date" required></div>
+          <div><T as="label" k="app.time" for="time" /><input id="time" type="time"></div>
+        </div>
+        <T as="button" k="app.delete" type="button" class="btn text" id="entry-delete" />
+      </div>
+      <div class="entry-foot"><T as="button" k="app.save" class="btn save" /></div>
+    </form>
+  </dialog>
+  <EraseDialog slot="end" />
+</Base>
+
+<script>
+  import '../scripts/app';
+</script>

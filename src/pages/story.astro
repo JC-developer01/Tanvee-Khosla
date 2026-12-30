@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { en } from '../i18n';
+---
+<Base page="story">
+  <article class="read">
+    <T as="h1" k="story.h1" />
+    <T as="p" k="story.p1" class="lead" />
+    <T as="p" k="story.p2" />
+    {en['story.r1'] && (
+    <section class="result">
+      <T as="h2" k="story.rh" />
+      <dl>
+        <div><T as="dt" k="story.r1l" /><T as="dd" k="story.r1" /></div>
+        <div><T as="dt" k="story.r2l" /><T as="dd" k="story.r2" /></div>
+        <div><T as="dt" k="story.r3l" /><T as="dd" k="story.r3" /></div>
+      </dl>
+    </section>
+    )}
+    <T as="h2" k="story.h2" />
+    <T as="p" k="story.p3" />
+    <T as="p" k="story.p4" />
+    <T as="p" k="story.p5" />
+    <T as="p" k="story.sign" class="sign" />
+    <T as="a" k="story.cta" class="btn go" href="app.html" />
+  </article>
+</Base>

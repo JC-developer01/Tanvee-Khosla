@@ -1,0 +1,12 @@
+---
+import T from './T.astro';
+import { rows } from '../data/sample';
+---
+{rows.map(r => (
+  <tr class:list={[{ snack: r.snack }]}>
+    <T as="th" k={r.day} scope="row" />
+    <td><T k={r.what} /></td>
+    <td class="in">{r.type === 'in' && `₹${r.amount}`}</td>
+    <td class="out">{r.type === 'out' && `₹${r.amount}`}</td>
+  </tr>
+))}

@@ -1,0 +1,8 @@
+---
+// One piece of translated text. English is in the HTML; the browser swaps in the chosen language.
+import type { HTMLTag } from 'astro/types';
+import { en, type Key } from '../i18n';
+interface Props { k: Key; as?: HTMLTag; title?: Key; [attribute: string]: unknown }
+const { k, as: Tag = 'span', title, ...rest } = Astro.props;
+---
+<Tag {...rest} data-i18n={k} data-i18n-title={title}>{en[k].replace('{title}', title ? en[title] : '')}</Tag>
