@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import T from '../components/T.astro';
+import { to } from '../paths';
+---
+<Base page="lost">
+  <PageHero title="lost.h1" lead="lost.sub" tone="sun"><Figure who="student" /></PageHero>
+  <div class="read"><T as="a" k="lost.cta" class="btn go" href={to('home')} /></div>
+</Base>

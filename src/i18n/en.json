@@ -283,5 +283,10 @@
   "tab.story": "Story",
   "tab.app": "Diary",
   "tab.basics": "Learn",
-  "tab.more": "More"
+  "tab.more": "More",
+  "lost.title": "Page not found: Hisaab",
+  "lost.desc": "This page does not exist.",
+  "lost.h1": "This page is blank.",
+  "lost.sub": "We could not find what you were looking for. The address may have changed.",
+  "lost.cta": "Go to the home page"
 }

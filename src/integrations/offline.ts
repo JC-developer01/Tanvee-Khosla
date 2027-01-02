@@ -40,7 +40,8 @@ export default function offline(): AstroIntegration {
         const hash = createHash('sha256').update(worker);
         for (const f of files) hash.update(f).update(readFileSync(join(out, f)));
         const version = hash.digest('hex').slice(0, 12);
-        const keep = files.filter(f => !/\.(txt|jpg)$/.test(f));
+        // Some hosts answer 404.html with an error status, which would stop the worker from installing.
+        const keep = files.filter(f => f !== '404.html' && !/\.(txt|jpg)$/.test(f));
         writeFileSync(join(out, 'sw.js'), worker.replace('/*VERSION*/', version).replace('/*FILES*/[]', () => JSON.stringify(keep)));
         logger.info(`${keep.length} files available offline, version ${version}`);
       },

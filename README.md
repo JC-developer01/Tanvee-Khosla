@@ -18,6 +18,7 @@ Needs Node 22.18 or newer.
 
 There is no server and no database, so any static host works.
 
+- **Render:** choose New > Blueprint and pick this repository. `render.yaml` holds all the settings, and each push to `main` updates the site.
 - **Netlify or Vercel:** import the repository. Build command `npm run build`, output folder `dist`.
 - **GitHub Pages:** publish the `dist` folder. If the address ends in a repository name, set `base` in `astro.config.mjs`.
 
